@@ -46,12 +46,35 @@ then activate the environment from the ESP-IDF directory:
 . "$IDF_PATH/export.sh"
 ```
 
+## Configuration
+
+Before building, create the local configuration files:
+
+    cp sdkconfig.example sdkconfig
+    cp main/root_ca.pem.example main/root_ca.pem
+    idf.py menuconfig
+
+Configure settings under AgroNode Firmware Configuration.
+
+Replace the placeholder PEM with the trusted root CA certificates
+for the HTTPS API and MQTT broker. Multiple certificates may be
+concatenated in the same file.
+
+The sdkconfig and main/root_ca.pem files are git-ignored.
+Never commit real credentials or provisioning tokens.
+
+Settings are read in main.cpp and passed through plain C++
+configuration structs. The firmware version comes from the
+ESP-IDF application description.
+
+The partition table assumes 4 MB of flash and allocates
+3 MB to the factory application.
+
 ## Build and Flash
 
 From the project root:
 
 ```sh
-idf.py set-target esp32
 idf.py build
 idf.py -p PORT flash monitor
 ```
