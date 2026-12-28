@@ -6,3 +6,7 @@
 /tests/build/
 /tests/sdkconfig
 /tests/sdkconfig.old
+/main/root_ca.pem
+
+# Local secrets
+secrets.h
