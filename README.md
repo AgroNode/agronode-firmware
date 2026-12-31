@@ -99,6 +99,27 @@ configuration. The domain and application tests also compile and run with the
 host Unity framework and a C++17 compiler; hardware integration still requires
 an ESP32 for the target test app.
 
+Domain and application tests also run on the host, without ESP-IDF:
+
+```sh
+cmake -S tests/host -B tests/host/build
+cmake --build tests/host/build
+ctest --test-dir tests/host/build --output-on-failure
+```
+
+## CI
+
+GitHub Actions checks formatting, runs the host tests, and builds the firmware
+and the target test app on every pull request and push to `main`. The target
+test app is only compiled, because running it requires an ESP32. CI firmware
+uses a placeholder CA certificate and is not meant for deployment.
+
+Format C++ sources before pushing (CI uses clang-format 19.1.7):
+
+```sh
+git ls-files -z '*.cpp' '*.hpp' | xargs -0 clang-format -i
+```
+
 ## Extension Points
 
 Implement hardware and infrastructure adapters behind the port interfaces,

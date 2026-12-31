@@ -10,3 +10,4 @@
 
 # Local secrets
 secrets.h
+/tests/host/build/
